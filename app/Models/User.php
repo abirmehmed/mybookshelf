@@ -60,3 +60,9 @@ class User extends Authenticatable implements PasskeyUser
             : $initials;
     }
 }
+
+    // Added manually via terminal
+    public function books(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Book::class);
+    }
