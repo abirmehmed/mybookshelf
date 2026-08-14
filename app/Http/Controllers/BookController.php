@@ -11,11 +11,6 @@ use Illuminate\Support\Facades\Storage;
 
 class BookController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-    }
-
     public function index(Request $request)
     {
         $books = Book::with(['author', 'categories'])

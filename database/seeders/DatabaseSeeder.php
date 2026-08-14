@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
 
         Book::factory(20)->create([
             'user_id' => $user->id,
+            'cover_image' => 'covers/placeholder-' . rand(1, 20) . '.jpg',
         ])->each(function ($book) use ($categories) {
             $book->categories()->attach(
                 $categories->random(rand(1, 3))->pluck('id')->toArray()

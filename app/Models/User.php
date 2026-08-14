@@ -35,4 +35,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(Book::class);
     }
+
+    public function initials(): string
+    {
+        $names = explode(' ', $this->name);
+        $initials = '';
+        foreach ($names as $name) {
+            $initials .= strtoupper($name[0] ?? '');
+        }
+        return $initials;
+    }
 }
