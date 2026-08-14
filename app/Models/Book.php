@@ -2,12 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Book extends Model
 {
+    /** @use HasFactory<\Database\Factories\BookFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'user_id', 'author_id', 'title', 'description',
         'cover_image', 'rating', 'status'
