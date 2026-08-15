@@ -22,3 +22,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return redirect()->route('books.index');
     })->name('profile.edit');
 });
+
+Route::get('/course', function () {
+    return view('course');
+})->name('course');
